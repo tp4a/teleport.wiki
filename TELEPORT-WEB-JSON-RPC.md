@@ -4,7 +4,15 @@
 
 TELEPORT WEB服务在 7190 上监听，其JSON-RPC接口也在此端口上访问，但出于安全性考虑，JSON-RPC仅允许本机内部访问，其访问格式如下：
 
-`http://127.0.0.1:7190/rpc/method/params`
+**GET 方式**
+
+- URL格式 `http://127.0.0.1:7190/rpc?params`
+- 示例：`curl http://127.0.0.1:7190/rpc?{"method":"test","param":[]}`
+
+**POST方式**
+
+- URL格式 `http://127.0.0.1:7190/rpc`
+- 示例：`curl -X POST --data '{"method":"test","param":[]}' http://127.0.0.1:7190/rpc`
 
 其中，params是经过urlencode后的json格式的字符串。
 
@@ -26,11 +34,7 @@ TELEPORT WEB服务在 7190 上监听，其JSON-RPC接口也在此端口上访问
 }
 ```
 
-
-
-注意：数据库中认证信息的密码和私钥是使用AES加密算法加密存放的，而且JSON-RPC接口在传递认证信息时，密码或私钥也是加密传输的。此密钥由WEB服务在首次运行时创建并保存在配置文件中，CORE服务和WEB服务均会读取此配置文件。因为密钥用于加密数据库中的字段，因此一经创建就不允许修改。
-
-
+注意：数据库中认证信息的密码和私钥是使用AES加密算法加密存放的，加密服务由核心服务提供，可以调用核心服务的JSON-PRC接口 `enc` 来加密要保存的密文数据。
 
 ## JSON-RPC methods
 
@@ -130,7 +134,7 @@ TELEPORT WEB服务在 7190 上监听，其JSON-RPC接口也在此端口上访问
 ```json
 // Request
 {
-  "rsid": 123,
+  "rid": 123,
   "code": 0
 }
 

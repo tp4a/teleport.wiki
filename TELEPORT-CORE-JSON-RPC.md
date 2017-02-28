@@ -4,11 +4,19 @@
 
 TELEPORT CORE服务默认在 127.0.0.1:52080 上监听，其访问格式如下：
 
-`http://127.0.0.1:52080/method/params`
+**GET 方式**
+
+- URL格式 `http://127.0.0.1:52089/rpc?params`
+- 示例：`curl http://127.0.0.1:52089/rpc?{"method":"enc","param":["p":"a message"]}`
+
+**POST方式**
+
+- URL格式 `http://127.0.0.1:52089/rpc`
+- 示例：`curl -X POST --data '{"method":"enc","param":["p":"a message"]}' http://127.0.0.1:52089/rpc`
 
 其中，params是经过urlencode后的json格式的字符串。
 
-所有的返回数据均为json格式，其中包含`code`域指明执行情况，如果有附加返回数据，则包含在`data`域中。如果发生错误，则`code`域为非0值，并且由`message`域指明错误原因。例如：
+所有的返回数据均为json格式，其中包含`code`域指明执行情况，如果有附加返回数据，则包含在`data`域中。如果发生错误，则`code`域为非0值，并由**可选**的`message`域指明错误原因。例如：
 
 ```json
 // 成功返回
@@ -25,12 +33,6 @@ TELEPORT CORE服务默认在 127.0.0.1:52080 上监听，其访问格式如下�
   "message": "无法创建指定目录。"
 }
 ```
-
-
-
-注意：接口中的认证信息是使用AES加密算法加密的，解密密钥来自配置文件，详情请查阅WEB服务的JSON-RPC接口文档。
-
-
 
 ## JSON-RPC methods
 
@@ -102,7 +104,7 @@ TELEPORT CORE服务默认在 127.0.0.1:52080 上监听，其访问格式如下�
   "port": 23,
   "uname": "root",
   "uauth": "b903239f8543d04b5d13b143087c68d1b2168786408fcbce5f5374fce5edbc8e2a8697c15331677e6ebf0b",
-  "authmode": 1
+  "authmode": 1,
   "protocol": 2
 }
 
@@ -123,11 +125,11 @@ TELEPORT CORE服务默认在 127.0.0.1:52080 上监听，其访问格式如下�
 
 #### 参数
 
-1. `p` - 被加密的明文字符串
+1. `p` - 被加密的明文字符串（Plain）
 
 #### 返回
 
-1. `c` - 加密后的密文的base64编码字符串
+1. `c` - 加密后的密文的base64编码字符串 （Cipher）
 
 #### 示例
 
