@@ -38,13 +38,46 @@ TELEPORT WEB服务在 7190 上监听，其JSON-RPC接口也在此端口上访问
 
 ## JSON-RPC methods
 
+- [register_core](#register_core)
 - [get_auth_info](#get_auth_info)
 - [session_begin](#session_begin)
 - [session_end](#session_end)
-- [session_fix](#session_fix)
 - [exit](#exit)
 
 ## JSON RPC API Reference
+
+### register_core
+
+通知web服务，一个core服务上线了。此时web服务会做以下操作：
+
+- 获取core服务的配置：进行远程连接时需要知道core服务的各个协议监听地址；
+- 修复数据库中的会话状态：如果因异常情况，core服务未能正确汇报会话结束，则当前处于未结束的会话均会始终处于连接状态。因此，在CORE服务启动时会调用此接口，来修复所有异常状态的连接，使之能够正确显示“异常终止”的状态；
+
+#### 参数
+
+1. `ip` - core服务的JSON-RPC监听IP
+2. `port` - core服务的JSON-RPC监听端口
+
+#### 返回
+
+无返回数据。
+
+#### 示例
+
+```json
+// Request
+{
+  "ip": "127.0.0.1",
+  "port": 52080
+}
+
+// Result
+{
+  "code": 0
+}
+```
+
+------
 
 ### get_auth_info
 
@@ -145,20 +178,6 @@ TELEPORT WEB服务在 7190 上监听，其JSON-RPC接口也在此端口上访问
 ```
 
 ---
-
-### session_fix
-
-修复数据库中的会话状态。如果因异常情况，core服务未能正确汇报会话结束，则当前处于未结束的会话均会始终处于连接状态。因此，在CORE服务启动时会调用此接口，来修复所有异常状态的连接，使之能够正确显示“异常终止”的状态。
-
-#### 参数
-
-无参数。
-
-#### 返回
-
-无返回数据。
-
-------
 
 ### exit
 
