@@ -5,3 +5,7 @@ JSON-RPC
 ---
 
  - [如何生成 Core Dump](https://github.com/eomsoft/teleport/wiki/CORE-DUMP)
+
+---
+
+ - [崩溃分析](https://github.com/eomsoft/teleport/wiki/crash-analysis---1)
