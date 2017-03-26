@@ -13,6 +13,8 @@ Teleport支持下列Windows平台的部署_（如果您在其它Windows平台上
 
 将下载的安装包解压缩到临时目录下，得到`teleport-server-windows-x86-x.y.z.t`这样的目录，其中有一个批处理脚本文件`setup.bat`。打开资源管理器到此目录下，在`setup.bat`文件上单击鼠标右键，选择**`以管理员身份运行`**，即可开始安装。
 
+安装时需要指定安装路径，默认为系统盘的`teleport-server`，您可以指定别的路径，请请注意**路径中不要含有中文字符或空格**，以避免出现不可预知的错误。
+
 ![install-windows](images/install-windows.png)
 
 ## Linux
