@@ -30,4 +30,4 @@ Teleport支持部署到Windows或Linux系统中，目前支持的系统版本如
 
 ## 延伸阅读
 
-[安装部署Teleport](deployment)
+[安装部署Teleport](deployment-install)
