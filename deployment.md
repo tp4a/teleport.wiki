@@ -17,6 +17,8 @@ Teleport支持下列Windows平台的部署_（如果您在其它Windows平台上
 
 ![install-windows](images/install-windows.png)
 
+仅需几秒钟，安装就完成了，跳板核心服务和WEB服务均已自动启动。此时您可以访问`http://teleport服务器IP:7190/`来进行进一步设置。
+
 ## Linux
 
 Teleport支持下列Linux平台的部署_（如果您在其它Linux平台上部署通过，请告知我们）_：
