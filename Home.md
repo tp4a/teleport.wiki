@@ -28,3 +28,6 @@ Teleport支持部署到Windows或Linux系统中，目前支持的系统版本如
 
 因为Teleport内建了所需的脚本引擎、WEB服务等模块，因此不需要额外安装其他的库或者模块，整个系统的安装与部署非常方便。
 
+## 延伸阅读
+
+[安装部署Teleport](deployment)
