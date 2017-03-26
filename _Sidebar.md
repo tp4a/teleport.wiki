@@ -1,6 +1,6 @@
 [首页](Home)
 
-[安装部署](deployment)
+[安装部署](deployment-install)
 
 JSON-RPC
  - [CORE JSON-RPC](TELEPORT-CORE-JSON-RPC)
