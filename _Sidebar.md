@@ -1,8 +1,8 @@
 [首页](Home)
 
-[安装部署](deployment-install)
-
-[系统升级](deployment-upgrade)
+ - [安装部署](deployment-install)
+ - [系统升级](deployment-upgrade)
+ - [配置文件](deployment-config)
 
 JSON-RPC
  - [CORE JSON-RPC](TELEPORT-CORE-JSON-RPC)
