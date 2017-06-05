@@ -32,7 +32,7 @@ Teleport支持下列Linux平台的部署_（如果您在其它Linux平台上部�
 - Debian 6.0 64位 及以上版本
 - Redhat 6.2 64位 及以上版本
 
-将下载的安装包解压缩到临时目录下，得到`teleport-server-windows-x86-x.y.z.t`这样的目录，其中有一个shell脚本文件`setup.sh`。请**以root身份执行此脚本**，即可开始安装。
+将下载的安装包解压缩到临时目录下，得到`teleport-server-linux-x64-x.y.z.t`这样的目录，其中有一个shell脚本文件`setup.sh`。请**以root身份执行此脚本**，即可开始安装。
 
 同Windows平台一样，安装时需要指定安装路径，可以使用默认的安装路径`/usr/local/teleport`（直接回车即可），也可以指定别的路径，请注意**路径中不要含有中文字符或空格**，以避免出现不可预知的错误。
 
