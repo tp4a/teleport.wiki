@@ -3,6 +3,7 @@
  - [安装部署](deployment-install)
  - [系统升级](deployment-upgrade)
  - [配置文件](deployment-config)
+ - [Nginx配置](deployment-nginx)
 
 [常见问题](Q&A)
 
