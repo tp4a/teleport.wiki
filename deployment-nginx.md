@@ -2,9 +2,9 @@
 
 
 
-Teleport服务端默认WEB服务端口为7190，可以在TP服务器前面架设一个Nginx，可以：
+Teleport服务端默认WEB服务端口为7190，可以在TP服务器前面架设一个Nginx：
 
-- 将端口映射为默认端口，更好记；
+- 可以将端口映射为默认端口，更好记；
 - 可以配置为使用域名方式访问你的TP服务；
 - 可以配置成HTTPS方式访问，更安全。
 
@@ -13,20 +13,20 @@ Teleport服务端默认WEB服务端口为7190，可以在TP服务器前面架设
 ```nginx
 # ...其他内容...
 
-	server {
-		listen 80;
-		server_name www.your-teleport-domain.com;
-		location / {
-			proxy_set_header Host $host;
-			proxy_set_header X-Real-IP $remote_addr;
-			proxy_pass       http://127.0.0.1:7190;
+  server {
+    listen 80;
+    server_name www.your-teleport-domain.com;
+    location / {
+      proxy_set_header Host $host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_pass       http://127.0.0.1:7190;
     
-    		# 以下三行是websocket需要的
-			proxy_http_version 1.1;
-			proxy_set_header Upgrade $http_upgrade;
-			proxy_set_header Connection "upgrade";
-		}
-	}
+      # 以下三行是websocket需要的
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "upgrade";
+    }
+  }
 
 # ...其他内容...
 ```
