@@ -6,13 +6,13 @@ TELEPORT CORE服务默认在 127.0.0.1:52080 上监听，其访问格式如下�
 
 **GET 方式**
 
-- URL格式 `http://127.0.0.1:52089/rpc?params`
-- 示例：`curl http://127.0.0.1:52089/rpc?{"method":"enc","param":["p":"a message"]}`
+- URL格式 `http://127.0.0.1:52080/rpc?params`
+- 示例：`curl http://127.0.0.1:52080/rpc?{"method":"enc","param":["p":"a message"]}`
 
 **POST方式**
 
-- URL格式 `http://127.0.0.1:52089/rpc`
-- 示例：`curl -X POST --data '{"method":"enc","param":["p":"a message"]}' http://127.0.0.1:52089/rpc`
+- URL格式 `http://127.0.0.1:52080/rpc`
+- 示例：`curl -X POST --data '{"method":"enc","param":["p":"a message"]}' http://127.0.0.1:52080/rpc`
 
 其中，params是经过urlencode后的json格式的字符串。
 
